@@ -76,10 +76,13 @@ Este proceso es instantáneo y no requiere ninguna nueva solicitud al servidor, 
 ];
 // ------------------------------------------------------------------
 
+// Interfaz corregida para el App Router. Solo necesitamos definir 'params'.
 interface PostDetailPageProps {
     params: {
-        slug: string; // El valor dinámico capturado de la URL
+        slug: string; 
     };
+    // El App Router también pasa 'searchParams', pero lo hacemos opcional
+    searchParams?: { [key: string]: string | string[] | undefined };
 }
 
 // Componente de la Página de Detalle (Server Component)
