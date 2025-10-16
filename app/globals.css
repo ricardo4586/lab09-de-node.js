@@ -1,0 +1,28 @@
+/* app/globals.css */
+
+/* Directivas necesarias para que Tailwind CSS funcione */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Estilos adicionales de utilidad para mejorar la experiencia */
+body {
+  /* Asegura un suavizado de fuentes agradable */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Clases para limitar líneas de texto sin usar utilidades complejas de Tailwind */
+.line-clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.line-clamp-3 {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
