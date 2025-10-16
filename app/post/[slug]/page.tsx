@@ -1,4 +1,4 @@
-// Este archivo debe estar en la ruta app/post/[slug]/page.tsx
+// app/post/[slug]/page.tsx
 
 // Forzamos el Server-Side Rendering (SSR) en cada solicitud.
 export const dynamic = 'force-dynamic';
@@ -76,12 +76,13 @@ Este proceso es instantáneo y no requiere ninguna nueva solicitud al servidor, 
 ];
 // ------------------------------------------------------------------
 
-// Interfaz corregida para el App Router. Solo necesitamos definir 'params'.
+// Interfaz CORREGIDA para el App Router.
+// Simplemente definimos los parámetros que esperamos.
 interface PostDetailPageProps {
     params: {
-        slug: string; 
+        slug: string; // El valor dinámico capturado de la URL
     };
-    // El App Router también pasa 'searchParams', pero lo hacemos opcional
+    // searchParams es el otro argumento que puede pasar Next.js.
     searchParams?: { [key: string]: string | string[] | undefined };
 }
 
