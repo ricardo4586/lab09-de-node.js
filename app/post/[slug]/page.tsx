@@ -1,6 +1,4 @@
-// app/post/[slug]/page.tsx
 
-// Forzamos el Server-Side Rendering (SSR) en cada solicitud.
 export const dynamic = 'force-dynamic';
 
 // --- DATA SIMULADA (Debe ser idéntica a app/page.tsx) ---
@@ -76,13 +74,13 @@ Este proceso es instantáneo y no requiere ninguna nueva solicitud al servidor, 
 ];
 // ------------------------------------------------------------------
 
-// Utilizamos 'type' en lugar de 'interface' para una compatibilidad más robusta con PageProps.
-type PostDetailPageProps = {
+
+type PostDetailPageProps = Readonly<{
     params: {
         slug: string; // El valor dinámico capturado de la URL
     };
     searchParams?: { [key: string]: string | string[] | undefined };
-};
+}>;
 
 // Componente de la Página de Detalle (Server Component)
 // CLAVE: Declarar la función como 'async' para resolver el error de tipado con Promise<any>.
