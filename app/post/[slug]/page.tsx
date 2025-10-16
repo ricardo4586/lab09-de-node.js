@@ -76,19 +76,17 @@ Este proceso es instantáneo y no requiere ninguna nueva solicitud al servidor, 
 ];
 // ------------------------------------------------------------------
 
-// Tipo de propiedades para la página dinámica.
-// Utilizamos 'type' en lugar de 'interface' para una compatibilidad más robusta 
-// con las restricciones internas de Next.js 'PageProps' y evitar el error de Promise.
+// Utilizamos 'type' en lugar de 'interface' para una compatibilidad más robusta con PageProps.
 type PostDetailPageProps = {
     params: {
         slug: string; // El valor dinámico capturado de la URL
     };
-    // searchParams es el otro argumento que puede pasar Next.js.
     searchParams?: { [key: string]: string | string[] | undefined };
 };
 
 // Componente de la Página de Detalle (Server Component)
-export default function PostDetailPage({ params }: PostDetailPageProps) {
+// CLAVE: Declarar la función como 'async' para resolver el error de tipado con Promise<any>.
+export default async function PostDetailPage({ params }: PostDetailPageProps) {
     // Buscar la publicación correspondiente al slug en el servidor
     const post = posts.find((p) => p.slug === params.slug);
 
